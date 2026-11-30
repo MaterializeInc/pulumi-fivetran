@@ -1,4 +1,4 @@
-VERSION ?= $(patsubst v%,%,$(shell git describe))
+VERSION ?= $(patsubst v%,%,$(shell git describe --tags))
 
 bin/pulumi-resource-fivetran: provider/cmd/pulumi-resource-fivetran/schema.json
 	go build -o bin/pulumi-resource-fivetran ./provider/cmd/pulumi-resource-fivetran
